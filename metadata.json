@@ -1,0 +1,6 @@
+{
+  "name": "Detektif Energi",
+  "description": "Aplikasi media pembelajaran digital interaktif IPA Kelas IV SD/MI: Misi Menemukan Jejak Perubahan Energi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

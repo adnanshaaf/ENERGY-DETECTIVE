@@ -1,0 +1,176 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pillar 3: Reusable Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'shaafadnan@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Pillar 2: Validation Blueprint for QuizSubmission
+    function isValidQuizSubmission(data) {
+      return data.keys().hasAll([
+        'studentId',
+        'studentNumber',
+        'studentName',
+        'className',
+        'gender',
+        'score',
+        'correctCount',
+        'totalQuestions',
+        'case1Correct',
+        'case2Correct',
+        'case3Correct',
+        'case4Correct',
+        'submittedByUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'studentId',
+        'studentNumber',
+        'studentName',
+        'className',
+        'gender',
+        'score',
+        'correctCount',
+        'totalQuestions',
+        'case1Correct',
+        'case2Correct',
+        'case3Correct',
+        'case4Correct',
+        'submittedByUid',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.studentId is string &&
+      data.studentId.size() >= 6 &&
+      data.studentId.size() <= 16 &&
+      data.studentId.matches('^iv[ab]_[0-9]{2}$') &&
+      data.studentNumber is int &&
+      data.studentNumber >= 1 &&
+      data.studentNumber <= 25 &&
+      data.studentName is string &&
+      data.studentName.size() >= 2 &&
+      data.studentName.size() <= 80 &&
+      data.className is string &&
+      data.className in ['IV A', 'IV B'] &&
+      data.gender is string &&
+      data.gender in ['L', 'P'] &&
+      data.score is int &&
+      data.score >= 0 &&
+      data.score <= 100 &&
+      data.correctCount is int &&
+      data.correctCount >= 0 &&
+      data.correctCount <= 12 &&
+      data.totalQuestions is int &&
+      data.totalQuestions == 12 &&
+      data.case1Correct is int &&
+      data.case1Correct >= 0 &&
+      data.case1Correct <= 3 &&
+      data.case2Correct is int &&
+      data.case2Correct >= 0 &&
+      data.case2Correct <= 3 &&
+      data.case3Correct is int &&
+      data.case3Correct >= 0 &&
+      data.case3Correct <= 3 &&
+      data.case4Correct is int &&
+      data.case4Correct >= 0 &&
+      data.case4Correct <= 3 &&
+      data.submittedByUid is string &&
+      data.submittedByUid.size() >= 1 &&
+      data.submittedByUid.size() <= 128 &&
+      data.submittedByUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isImmutableSubmissionMetadataPreserved() {
+      return incoming().studentId == existing().studentId &&
+        incoming().studentNumber == existing().studentNumber &&
+        incoming().className == existing().className &&
+        incoming().gender == existing().gender &&
+        incoming().submittedByUid == existing().submittedByUid &&
+        incoming().createdAt == existing().createdAt;
+    }
+
+    // Collection: quizSubmissions
+    match /quizSubmissions/{submissionId} {
+      allow get: if isValidId(submissionId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().submittedByUid == request.auth.uid)
+      );
+
+      allow list: if isAdmin() || (
+        isVerifiedUser() && existing().submittedByUid == request.auth.uid
+      );
+
+      allow create: if isValidId(submissionId) &&
+        isVerifiedUser() &&
+        isValidQuizSubmission(incoming()) &&
+        incoming().submittedByUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(submissionId) &&
+        isVerifiedUser() &&
+        isValidQuizSubmission(incoming()) &&
+        isImmutableSubmissionMetadataPreserved() &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            existing().submittedByUid == request.auth.uid &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'studentName',
+              'score',
+              'correctCount',
+              'case1Correct',
+              'case2Correct',
+              'case3Correct',
+              'case4Correct',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(submissionId) && isAdmin();
+    }
+
+    // Collection: admins (no client-side writes to prevent self-assigned roles)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isVerifiedUser() && (
+        request.auth.uid == adminId || isAdmin()
+      );
+      allow list, create, update, delete: if false;
+    }
+  }
+}
