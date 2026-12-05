@@ -26,8 +26,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onStartAdventure, onNavigate
       {/* Mario-Inspired Adventure Sky Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#60A5FA] via-[#93C5FD] to-[#BAE6FD]">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 pt-8 sm:pt-11 pb-3 text-center relative z-10">
-          <p className="text-xs sm:text-sm font-bold text-slate-900 bg-white/85 inline-block px-4 py-1 rounded-full border-2 border-slate-900 mb-3">
-            {BERANDA_CURRICULUM_DATA.gradeLabel}
+          <p className="text-xs sm:text-sm font-bold text-slate-900 bg-white/90 inline-block px-4 py-1 rounded-full border-2 border-slate-900 mb-3">
+            IPAS · Kelas IV SD/MI · Perubahan Bentuk Energi
           </p>
 
           <h1
@@ -41,7 +41,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onStartAdventure, onNavigate
           </p>
 
           <p className="mt-3 text-sm sm:text-base font-medium text-slate-900 max-w-xl mx-auto leading-relaxed">
-            Ayo bertualang bersama Detektif Cilik! Pelajari energi, mainkan simulasi Lab, pecahkan Quizizz LKPD, dan kumpulkan semua lencana bintang!
+            Ayo bertualang bersama Detektif Cilik! Pelajari materi energi, coba 5 simulasi seru di Laboratorium, kerjakan Quizizz LKPD, dan kumpulkan semua lencana bintang!
           </p>
 
           <div className="sm:hidden flex justify-center mt-4">

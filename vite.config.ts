@@ -4,8 +4,19 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
+  // Uses /ENERGY-DETECTIVE/ when building for GitHub Pages (VITE_BASE_PATH or GITHUB_ACTIONS),
+  // relative './' for standalone static builds, and '/' for local dev preview on port 3000.
+  const base =
+    process.env.VITE_BASE_PATH ||
+    (process.env.GITHUB_ACTIONS === 'true'
+      ? '/ENERGY-DETECTIVE/'
+      : command === 'build'
+      ? './'
+      : '/');
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),

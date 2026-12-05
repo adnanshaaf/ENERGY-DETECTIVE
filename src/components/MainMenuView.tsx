@@ -16,7 +16,7 @@ export const MainMenuView: React.FC<MainMenuViewProps> = ({
   onOpenBadges,
 }) => {
   const menuItems: {
-    id: 'materi' | 'lkpd' | 'evaluasi';
+    id: 'materi' | 'lab' | 'lkpd' | 'evaluasi';
     worldLabel: string;
     title: string;
     subtitle: string;
@@ -26,28 +26,37 @@ export const MainMenuView: React.FC<MainMenuViewProps> = ({
   }[] = [
     {
       id: 'materi',
-      worldLabel: 'Stage 01',
+      worldLabel: '1. Stage 01',
       title: 'MATERI',
-      subtitle: 'Teks Singkat & Audio Visual',
-      description: 'Kenali arti energi, 6 bentuk energi, perubahan energi, serta video animasi seru!',
-      statusText: `${progress.simulationsCompleted.length}/5 praktik Lab`,
+      subtitle: 'Teks Singkat, Audio & Video',
+      description: 'Kenali arti energi, bentuk energi, perubahan energi, serta video animasi seru!',
+      statusText: `${progress.materiSectionsVisited.length}/4 bagian`,
       btnClass: 'bg-sky-500 hover:bg-sky-400 text-white',
     },
     {
+      id: 'lab',
+      worldLabel: '2. Stage 02',
+      title: 'LABORATORIUM',
+      subtitle: '5 Simulasi Perubahan Energi',
+      description: 'Coba langsung lampu, kipas, kompor gas, senter baterai, dan panel surya!',
+      statusText: `${progress.simulationsCompleted.length}/5 selesai`,
+      btnClass: 'bg-indigo-500 hover:bg-indigo-400 text-white',
+    },
+    {
       id: 'lkpd',
-      worldLabel: 'Stage 02',
+      worldLabel: '3. Stage 03',
       title: 'LKPD',
-      subtitle: 'Kuis Pilihan Ganda 4 Kasus',
-      description: 'Pecahkan 4 kasus pilihan ganda dari materi dan praktik Lab yang sudah kamu coba!',
-      statusText: progress.lkpdSubmitted ? 'LKPD selesai' : '4 kasus kuis',
+      subtitle: 'Quizizz 4 Kasus Detektif',
+      description: 'Cari namamu lalu pecahkan 4 kasus pilihan ganda dari materi dan praktik Lab!',
+      statusText: progress.lkpdSubmitted ? 'LKPD selesai' : '12 soal kuis',
       btnClass: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950',
     },
     {
       id: 'evaluasi',
-      worldLabel: 'Stage 03',
+      worldLabel: '4. Stage 04',
       title: 'EVALUASI',
       subtitle: 'Cek Pemahamanmu',
-      description: 'Pilih seberapa paham kamu pada setiap materi untuk mendapat saran belajar & lencana!',
+      description: 'Pilih seberapa paham kamu pada setiap materi untuk mendapat saran & lencana!',
       statusText: progress.evalSubmitted ? 'Sudah diisi' : '5 poin refleksi',
       btnClass: 'bg-yellow-400 hover:bg-yellow-300 text-slate-950',
     },
@@ -61,13 +70,13 @@ export const MainMenuView: React.FC<MainMenuViewProps> = ({
           <DetectiveCharacter pose="investigate" className="w-24 h-28 shrink-0 animate-float-gentle" />
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-red-600">
-              Peta Dunia Detektif Energi
+              Menu Utama · ENERGY DETECTIVE
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
-              Pilih Stage Petualanganmu!
+              Pilih Misi Petualanganmu!
             </h2>
             <p className="text-sm sm:text-base text-slate-700 mt-1.5 max-w-xl">
-              Jelajahi ketiga stage di bawah ini dan coba praktik langsung di menu <strong>Lab</strong> untuk membuka semua lencana!
+              Mulai dari <strong>Materi</strong>, praktik langsung di <strong>Laboratorium</strong>, pecahkan <strong>LKPD</strong>, dan isi <strong>Evaluasi</strong> untuk membuka semua lencana!
             </p>
           </div>
         </div>
@@ -82,12 +91,12 @@ export const MainMenuView: React.FC<MainMenuViewProps> = ({
         </button>
       </div>
 
-      {/* Exact 3 Main Menu Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* 4 Main Menu Cards: MATERI, LABORATORIUM, LKPD, EVALUASI */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {menuItems.map((item) => (
           <div
             key={item.id}
-            className="arcade-card group rounded-2xl bg-white p-6 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
+            className="arcade-card group rounded-2xl bg-white p-5 flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1"
           >
             <div>
               <div className="mb-4">
@@ -100,17 +109,17 @@ export const MainMenuView: React.FC<MainMenuViewProps> = ({
                 <span className="font-semibold">{item.statusText}</span>
               </div>
 
-              <h3 className="font-display text-2xl font-bold text-slate-900 tracking-tight">
+              <h3 className="font-display text-xl font-bold text-slate-900 tracking-tight">
                 {item.title}
               </h3>
               <p className="text-xs font-bold text-sky-700 mt-0.5">{item.subtitle}</p>
-              <p className="text-sm text-slate-700 mt-2.5 leading-relaxed">{item.description}</p>
+              <p className="text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">{item.description}</p>
             </div>
 
             <button
               type="button"
               onClick={() => onSelectScreen(item.id)}
-              className={`arcade-btn mt-6 w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full text-sm font-bold ${item.btnClass}`}
+              className={`arcade-btn mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold ${item.btnClass}`}
             >
               <span>Masuk {item.title}</span>
               <ArrowRight className="w-4 h-4" />

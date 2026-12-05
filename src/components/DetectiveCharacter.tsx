@@ -275,7 +275,7 @@ export const HeroLandscapeScene: React.FC = () => {
   );
 };
 
-export const MenuCardIllustration: React.FC<{ type: 'materi' | 'lkpd' | 'evaluasi' }> = ({ type }) => {
+export const MenuCardIllustration: React.FC<{ type: 'materi' | 'lab' | 'lkpd' | 'evaluasi' }> = ({ type }) => {
   if (type === 'materi') {
     return (
       <svg viewBox="0 0 180 115" className="w-full h-28" fill="none" aria-hidden="true">
@@ -285,6 +285,25 @@ export const MenuCardIllustration: React.FC<{ type: 'materi' | 'lkpd' | 'evaluas
         <path d="M88 54H116" stroke="#0284C7" strokeWidth="4" strokeDasharray="5 5" className="animate-flow-dash" />
         <circle cx="132" cy="54" r="20" fill="#FDE047" stroke="#0F172A" strokeWidth="2.5" className="animate-pulse-glow" />
         <path d="M133 43L126 55H132L130 65L139 53H133L133 43Z" fill="#EA580C" />
+      </svg>
+    );
+  }
+  if (type === 'lab') {
+    return (
+      <svg viewBox="0 0 180 115" className="w-full h-28" fill="none" aria-hidden="true">
+        <rect x="14" y="12" width="152" height="90" rx="14" fill="#DBEAFE" stroke="#0F172A" strokeWidth="2.5" />
+        <circle cx="58" cy="55" r="21" fill="#FEF08A" stroke="#0F172A" strokeWidth="2.5" className="animate-pulse-glow" />
+        <rect x="50" y="75" width="16" height="9" rx="3" fill="#64748B" stroke="#0F172A" strokeWidth="2" />
+        <path d="M84 56H104" stroke="#0284C7" strokeWidth="3.5" className="animate-flow-dash" />
+        <circle cx="128" cy="56" r="22" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2.5" />
+        <g transform="translate(128, 56)">
+          <g className="animate-fan-2">
+            <ellipse cx="0" cy="-10" rx="4.5" ry="9" fill="#0EA5E9" />
+            <ellipse cx="9" cy="5" rx="9" ry="4.5" transform="rotate(30 9 5)" fill="#0284C7" />
+            <ellipse cx="-9" cy="5" rx="9" ry="4.5" transform="rotate(-30 -9 5)" fill="#38BDF8" />
+          </g>
+          <circle cx="0" cy="0" r="4" fill="#FACC15" stroke="#0F172A" strokeWidth="1.5" />
+        </g>
       </svg>
     );
   }
